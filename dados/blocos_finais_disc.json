@@ -1,0 +1,96 @@
+[
+  {
+    "id": "disc_perfil_d",
+    "text": "Se você tem o perfil Dominante (D), é uma pessoa direta, decidida e que gosta de desafios. Você costuma tomar a frente das situações, gosta de resolver problemas e não tem medo de correr riscos. Na carreira, se destaca em ambientes com metas claras, autonomia e onde decisões rápidas são valorizadas. Áreas como empreendedorismo, liderança, vendas, gestão de projetos ou cargos com responsabilidade combinam com seu estilo.",
+    "metadata": {
+      "categoria": "perfil comportamental",
+      "tags": [
+        "disc",
+        "dominância",
+        "decisão",
+        "autonomia",
+        "liderança"
+      ],
+      "nível": "intermediario"
+    },
+    "fonte": "Metodologia DISC; adaptado com foco vocacional e linguagem jovem"
+  },
+  {
+    "id": "disc_perfil_i",
+    "text": "Se você tem o perfil de Influência (I), é comunicativo, entusiasmado e se conecta fácil com as pessoas. Gosta de trabalhar em grupo, tem facilidade para convencer e costuma ser visto como alguém carismático. No trabalho, se dá bem em ambientes colaborativos, criativos e com espaço para se expressar. Combina com áreas como marketing, eventos, vendas, educação, atendimento e redes sociais.",
+    "metadata": {
+      "categoria": "perfil comportamental",
+      "tags": [
+        "disc",
+        "influência",
+        "comunicação",
+        "criatividade",
+        "relacionamento"
+      ],
+      "nível": "intermediario"
+    },
+    "fonte": "Metodologia DISC; adaptado com foco vocacional e linguagem jovem"
+  },
+  {
+    "id": "disc_perfil_s",
+    "text": "Se você tem o perfil Estável (S), é calmo, paciente e confiável. Gosta de ajudar, prefere rotinas previsíveis e costuma ser um ponto de equilíbrio nos grupos. No trabalho, funciona bem em ambientes organizados, com tempo para se adaptar e onde o clima é respeitoso. Áreas como educação, saúde, apoio social, administração ou suporte ao cliente combinam com seu jeito.",
+    "metadata": {
+      "categoria": "perfil comportamental",
+      "tags": [
+        "disc",
+        "estabilidade",
+        "colaboração",
+        "rotina",
+        "apoio"
+      ],
+      "nível": "iniciante"
+    },
+    "fonte": "Metodologia DISC; adaptado com foco vocacional e linguagem jovem"
+  },
+  {
+    "id": "disc_perfil_c",
+    "text": "Se você tem o perfil de Conformidade (C), é analítico, detalhista e gosta de fazer as coisas com precisão. Costuma seguir regras, busca qualidade e gosta de entender profundamente como tudo funciona. Na carreira, se destaca em áreas que exigem foco, análise e organização, como contabilidade, engenharia, programação, direito ou controle de qualidade.",
+    "metadata": {
+      "categoria": "perfil comportamental",
+      "tags": [
+        "disc",
+        "conformidade",
+        "precisão",
+        "análise",
+        "organização"
+      ],
+      "nível": "intermediario"
+    },
+    "fonte": "Metodologia DISC; adaptado com foco vocacional e linguagem jovem"
+  },
+  {
+    "id": "disc_geral_01",
+    "text": "A metodologia DISC é usada para entender melhor o seu jeito de se comportar e se relacionar com o mundo. Ela mostra como você age, reage, toma decisões e se comunica. Saber o seu perfil ajuda a escolher ambientes de trabalho que combinam com você, lidar melhor com os outros e até entender o que te motiva. O DISC não diz quem você é, mas dá pistas sobre o seu estilo natural.",
+    "metadata": {
+      "categoria": "perfil comportamental",
+      "tags": [
+        "disc",
+        "comportamento",
+        "autoconhecimento",
+        "perfil"
+      ],
+      "nível": "iniciante"
+    },
+    "fonte": "Metodologia DISC; introdução adaptada com linguagem jovem"
+  },
+  {
+    "id": "disc_geral_02",
+    "text": "Conhecer o seu perfil DISC ajuda a fazer escolhas melhores na carreira. Por exemplo: pessoas do tipo 'D' costumam se dar bem em ambientes com autonomia e desafios, enquanto perfis 'S' preferem estabilidade e trabalho em equipe. Não existe perfil certo ou errado — todos têm pontos fortes. O importante é usar o que você tem de melhor nos lugares certos.",
+    "metadata": {
+      "categoria": "perfil comportamental",
+      "tags": [
+        "disc",
+        "carreira",
+        "perfil profissional",
+        "decisões"
+      ],
+      "nível": "intermediario"
+    },
+    "fonte": "Metodologia DISC; aplicação prática adaptada para orientação vocacional"
+  }
+]

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "carreira_area_tecnologia",
+    "text": "A área de Tecnologia da Informação (TI) está entre as que mais crescem no mundo. Envolve programação, segurança digital, suporte, criação de sites e aplicativos. É uma boa opção pra quem gosta de lógica, resolver problemas e aprender com a prática. Dá pra começar com cursos online gratuitos e entrar no mercado mesmo sem faculdade.",
+    "metadata": {
+      "categoria": "areas promissoras",
+      "tags": [
+        "tecnologia",
+        "programação",
+        "carreira do futuro"
+      ],
+      "nível": "intermediario"
+    },
+    "fonte": "Observatório do Trabalho + Senai + Mercado de TI"
+  },
+  {
+    "id": "carreira_area_saude",
+    "text": "A área da Saúde vai muito além de ser médico. Tem enfermagem, técnico de enfermagem, fisioterapia, psicologia, radiologia e muito mais. É ideal pra quem gosta de cuidar, ajudar e tem paciência com pessoas. É uma área que sempre vai precisar de profissionais comprometidos e humanos.",
+    "metadata": {
+      "categoria": "areas promissoras",
+      "tags": [
+        "saúde",
+        "cuidados",
+        "profissões essenciais"
+      ],
+      "nível": "iniciante"
+    },
+    "fonte": "CIEE + dados do Ministério da Saúde + orientação vocacional"
+  },
+  {
+    "id": "carreira_area_marketing_digital",
+    "text": "Marketing Digital é tudo que envolve divulgar, vender ou comunicar algo na internet. Pode ser redes sociais, anúncios, criação de conteúdo ou cuidar da imagem de marcas. É uma área criativa, que cresce junto com o mundo online, e combina com quem curte comunicação, vídeos e redes sociais.",
+    "metadata": {
+      "categoria": "areas promissoras",
+      "tags": [
+        "marketing digital",
+        "comunicação",
+        "redes sociais"
+      ],
+      "nível": "intermediario"
+    },
+    "fonte": "Instituto Aliança + Sebrae + análise de tendências digitais"
+  },
+  {
+    "id": "carreira_area_sustentabilidade",
+    "text": "Trabalhar com Sustentabilidade significa cuidar do meio ambiente e pensar em soluções pra melhorar a vida das pessoas e do planeta. É uma área em alta, com vagas em empresas, ONGs e até governos. Combina com quem se preocupa com o mundo e quer fazer a diferença.",
+    "metadata": {
+      "categoria": "areas promissoras",
+      "tags": [
+        "sustentabilidade",
+        "meio ambiente",
+        "impacto social"
+      ],
+      "nível": "intermediario"
+    },
+    "fonte": "ONU + Pacto Global + programas de ESG no Brasil"
+  },
+  {
+    "id": "carreira_area_dados_ia",
+    "text": "Dados e Inteligência Artificial (IA) estão mudando o mundo. Toda empresa hoje usa dados pra tomar decisões, e a IA ajuda a automatizar tarefas. Quem trabalha nessa área pode atuar com análise de dados, machine learning, automações e mais. É uma ótima opção pra quem gosta de tecnologia e inovação.",
+    "metadata": {
+      "categoria": "areas promissoras",
+      "tags": [
+        "dados",
+        "inteligência artificial",
+        "futuro do trabalho"
+      ],
+      "nível": "avancado"
+    },
+    "fonte": "World Economic Forum + Observatório Nacional de IA"
+  },
+  {
+    "id": "carreira_area_educacao",
+    "text": "A área da Educação sempre vai precisar de pessoas que queiram ensinar, cuidar e inspirar. Não é só ser professor: tem mediadores, tutores, monitores, apoio escolar, educação digital e inclusão. Se você gosta de ajudar os outros a aprender, essa pode ser sua área.",
+    "metadata": {
+      "categoria": "areas promissoras",
+      "tags": [
+        "educação",
+        "ensino",
+        "aprendizado",
+        "impacto social"
+      ],
+      "nível": "iniciante"
+    },
+    "fonte": "Observatório da Educação + experiências práticas em escolas e ONGs"
+  },
+  {
+    "id": "carreira_area_logistica",
+    "text": "Com o aumento das entregas, lojas online e transportes, a área de Logística está bombando. Tem vagas para estoquistas, separadores, motoristas, conferentes e operadores de empilhadeira. É uma boa porta de entrada pra quem quer trabalhar com organização e movimentação de produtos.",
+    "metadata": {
+      "categoria": "areas promissoras",
+      "tags": [
+        "logística",
+        "transporte",
+        "estoque",
+        "mercado crescente"
+      ],
+      "nível": "iniciante"
+    },
+    "fonte": "SENAI + programas de empregabilidade + mercado de e-commerce"
+  },
+  {
+    "id": "carreira_area_servicos_gerais",
+    "text": "Serviços gerais como limpeza, manutenção e apoio são essenciais em qualquer empresa ou instituição. Quem trabalha nisso mantém tudo funcionando. É uma área que sempre tem demanda e pode ser uma ótima forma de começar, aprender e crescer dentro de um lugar.",
+    "metadata": {
+      "categoria": "areas promissoras",
+      "tags": [
+        "serviços gerais",
+        "entrada no mercado",
+        "oportunidade real"
+      ],
+      "nível": "iniciante"
+    },
+    "fonte": "CIEE + experiências reais de jovens em programas de primeiro emprego"
+  },
+  {
+    "id": "carreira_area_construcao",
+    "text": "A Construção Civil movimenta o país e abre muitas oportunidades. Tem espaço pra ajudante de pedreiro, servente, eletricista, encanador e muito mais. Quem começa cedo pode aprender na prática e crescer rápido. Cursos técnicos ajudam a subir na carreira.",
+    "metadata": {
+      "categoria": "areas promissoras",
+      "tags": [
+        "construção civil",
+        "obra",
+        "profissões técnicas",
+        "formação prática"
+      ],
+      "nível": "iniciante"
+    },
+    "fonte": "SENAI + programas de formação profissional básica"
+  },
+  {
+    "id": "carreira_area_economia_criativa",
+    "text": "A Economia Criativa inclui áreas como design, música, moda, audiovisual, produção cultural e muito mais. Se você gosta de criar, inventar e expressar ideias, esse setor pode ser o seu lugar. Com as redes sociais, dá até pra começar mostrando seu trabalho por conta própria.",
+    "metadata": {
+      "categoria": "areas promissoras",
+      "tags": [
+        "criatividade",
+        "arte",
+        "expressão",
+        "empreendedorismo"
+      ],
+      "nível": "intermediario"
+    },
+    "fonte": "SEBRAE + Mapeamento da Economia Criativa no Brasil"
+  },
+  {
+    "id": "carreira_area_autonomo_beleza",
+    "text": "A área da beleza oferece várias oportunidades pra quem quer trabalhar por conta própria. Cabelo, unha, maquiagem, design de sobrancelha ou estética em geral. Você pode atender em casa, a domicílio ou montar seu espaço aos poucos. Com dedicação e boca a boca, dá pra construir sua clientela.",
+    "metadata": {
+      "categoria": "areas promissoras",
+      "tags": [
+        "beleza",
+        "autônomo",
+        "empreendedorismo",
+        "cuidado pessoal"
+      ],
+      "nível": "iniciante"
+    },
+    "fonte": "Sebrae + experiências de microempreendedores reais"
+  },
+  {
+    "id": "carreira_area_autonomo_comida",
+    "text": "Vender comida é uma das formas mais comuns de começar a trabalhar por conta. Pode ser bolo no pote, lanche na escola, marmita saudável, ou delivery no bairro. Começa simples, com pouco investimento, e pode crescer com criatividade, qualidade e atendimento.",
+    "metadata": {
+      "categoria": "areas promissoras",
+      "tags": [
+        "comida",
+        "venda",
+        "negócio próprio",
+        "empreendedorismo"
+      ],
+      "nível": "iniciante"
+    },
+    "fonte": "Programas de inclusão produtiva + cases do Sebrae"
+  },
+  {
+    "id": "carreira_area_freelancer_digital",
+    "text": "Se você sabe escrever, editar vídeos, fazer artes ou lidar com redes sociais, pode começar como freelancer. Existem sites onde você oferece seus serviços e trabalha de casa. É uma forma prática de entrar no mercado digital e ganhar seu dinheiro com autonomia.",
+    "metadata": {
+      "categoria": "areas promissoras",
+      "tags": [
+        "freelancer",
+        "trabalho remoto",
+        "digital",
+        "serviço criativo"
+      ],
+      "nível": "intermediario"
+    },
+    "fonte": "Workana, 99Freelas, RockContent + jovens criadores independentes"
+  }
+]

@@ -1,0 +1,219 @@
+[
+  {
+    "id": "carreira_curriculo_01",
+    "text": "Mesmo sem ter trabalhado ainda, dá pra montar um currículo legal. Coloque o que você já fez: projetos da escola, cursos, trabalhos voluntários ou até coisas do dia a dia, como ajudar no negócio da família. O importante é mostrar o que você aprendeu e o que sabe fazer. Isso já conta como experiência!",
+    "metadata": {
+      "categoria": "curriculo",
+      "tags": [
+        "currículo",
+        "primeiro emprego",
+        "experiência",
+        "autoconfiança"
+      ],
+      "nível": "iniciante"
+    },
+    "fonte": "Fundação Estudar + CIEE + adaptação para linguagem jovem"
+  },
+  {
+    "id": "carreira_entrevista_01",
+    "text": "Quando te perguntarem sobre um ponto fraco numa entrevista, seja sincero, mas mostre que você está se esforçando pra melhorar. Exemplo: 'Tenho dificuldade pra falar em público, mas comecei a praticar na escola ou em vídeos'. Isso mostra que você se conhece e está buscando evoluir.",
+    "metadata": {
+      "categoria": "entrevista",
+      "tags": [
+        "entrevista",
+        "autoconhecimento",
+        "desenvolvimento pessoal"
+      ],
+      "nível": "iniciante"
+    },
+    "fonte": "Sebrae + práticas de RH + adaptação para jovens iniciantes"
+  },
+  {
+    "id": "carreira_escolhas_01",
+    "text": "Faculdade, curso técnico ou trabalho direto? Tudo depende do seu momento. Faculdade é mais longa, mas abre portas. Curso técnico é mais rápido e direto pro mercado. Trabalhar pode ajudar a pagar os estudos e ganhar experiência. O melhor caminho é aquele que combina com a sua realidade e seus objetivos.",
+    "metadata": {
+      "categoria": "decisao",
+      "tags": [
+        "escolhas",
+        "faculdade",
+        "curso técnico",
+        "trabalho"
+      ],
+      "nível": "intermediario"
+    },
+    "fonte": "Senai + experiências práticas + adaptação para orientação vocacional jovem"
+  },
+  {
+    "id": "carreira_skills_01",
+    "text": "Hoje em dia, empresas querem mais do que só diploma. Saber trabalhar em equipe, se comunicar bem, ser organizado e ter vontade de aprender são grandes diferenciais. Essas são as chamadas soft skills — e você pode desenvolver isso no dia a dia, na escola, em casa ou com amigos.",
+    "metadata": {
+      "categoria": "habilidades",
+      "tags": [
+        "soft skills",
+        "empregabilidade",
+        "comunicação",
+        "comportamento"
+      ],
+      "nível": "iniciante"
+    },
+    "fonte": "World Economic Forum + Sebrae + adaptação para contexto jovem"
+  },
+  {
+    "id": "carreira_experiencia_01",
+    "text": "Você não precisa ter carteira assinada pra ter experiência. Vale trabalho voluntário, cuidar de alguém, ajudar num comércio, organizar evento na escola ou criar algo por conta própria. O segredo é saber contar essas experiências de um jeito que mostre quem você é e do que é capaz.",
+    "metadata": {
+      "categoria": "experiencia",
+      "tags": [
+        "experiência",
+        "primeiro emprego",
+        "história pessoal",
+        "autovalorização"
+      ],
+      "nível": "iniciante"
+    },
+    "fonte": "Fundação Estudar + CIEE + adaptação prática para jovens em início de carreira"
+  },
+
+  {
+      "id": "carreira_curriculo_02",
+      "text": "Quer deixar seu currículo mais interessante? Adicione cursos online que você já fez, até os gratuitos. Mostre que você está buscando aprender, mesmo sem ter experiência formal. Sites como Coursera, Fundação Bradesco e Alura oferecem opções boas e acessíveis.",
+      "metadata": {
+        "categoria": "curriculo",
+        "tags": [
+          "currículo",
+          "cursos",
+          "aprendizado contínuo"
+        ],
+        "nível": "iniciante"
+      },
+      "fonte": "Fundação Bradesco + práticas de formação inicial + linguagem jovem"
+    },
+    {
+      "id": "carreira_linkedin_01",
+      "text": "Seu perfil do LinkedIn é como um currículo online. Use uma foto simples e sorrindo, escreva um resumo contando quem você é e o que está buscando, e preencha experiências, cursos e projetos. Mesmo sem ter trabalhado ainda, dá pra mostrar muito sobre você.",
+      "metadata": {
+        "categoria": "curriculo",
+        "tags": [
+          "linkedin",
+          "perfil profissional",
+          "visibilidade"
+        ],
+        "nível": "iniciante"
+      },
+      "fonte": "LinkedIn + orientação vocacional adaptada"
+    },
+    {
+      "id": "carreira_entrevista_02",
+      "text": "Antes de uma entrevista, pesquise sobre a empresa: o que ela faz, onde fica, com quem trabalha. Saber essas coisas mostra interesse e te deixa mais confiante. É como chegar preparado pra uma conversa, e não perdido.",
+      "metadata": {
+        "categoria": "entrevista",
+        "tags": [
+          "entrevista",
+          "preparação",
+          "confiança"
+        ],
+        "nível": "iniciante"
+      },
+      "fonte": "Fundação Estudar + Sebrae + adaptação prática"
+    },
+    {
+      "id": "carreira_entrevista_03",
+      "text": "Na entrevista, seja você mesmo, com respeito. Responda com clareza, olhe nos olhos (ou pra câmera, se for online), e escute com atenção. Não precisa decorar respostas prontas — o mais importante é mostrar que você está disposto a aprender.",
+      "metadata": {
+        "categoria": "entrevista",
+        "tags": [
+          "comunicação",
+          "entrevista",
+          "comportamento"
+        ],
+        "nível": "iniciante"
+      },
+      "fonte": "Dicas de RH + programas de empregabilidade jovem"
+    },
+    {
+      "id": "carreira_primeiraexperiencia_01",
+      "text": "Mesmo sem emprego formal, você pode ganhar experiência. Comece ajudando em casa, no bairro, na escola ou com algum projeto próprio. Toda vivência que te faz aprender algo novo pode entrar no seu currículo e te preparar pro mercado.",
+      "metadata": {
+        "categoria": "experiencia",
+        "tags": [
+          "experiência",
+          "primeiros passos",
+          "ação"
+        ],
+        "nível": "iniciante"
+      },
+      "fonte": "CIEE + Projetos comunitários + linguagem jovem"
+    },
+    {
+      "id": "carreira_softskills_01",
+      "text": "Soft skills são habilidades que não vêm de um diploma, mas do seu jeito de se comportar. Saber ouvir, trabalhar em equipe, ter empatia e organização são exemplos. Você pode treinar isso no dia a dia — em casa, na escola, com amigos ou no voluntariado.",
+      "metadata": {
+        "categoria": "habilidades",
+        "tags": [
+          "soft skills",
+          "comportamento",
+          "mercado de trabalho"
+        ],
+        "nível": "iniciante"
+      },
+      "fonte": "World Economic Forum + Sebrae + adaptação vocacional"
+    },
+    {
+      "id": "carreira_softskills_02",
+      "text": "Ser tímido não é um problema — e dá pra se dar bem mesmo assim. O importante é encontrar formas de se comunicar no seu tempo e do seu jeito. Profissões diferentes pedem estilos diferentes. E tem espaço pra todo tipo de pessoa no mercado.",
+      "metadata": {
+        "categoria": "habilidades",
+        "tags": [
+          "timidez",
+          "comunicação",
+          "respeito",
+          "estilo pessoal"
+        ],
+        "nível": "iniciante"
+      },
+      "fonte": "Práticas de orientação jovem + mentoria vocacional"
+    },
+    {
+      "id": "carreira_escolhas_02",
+      "text": "Não precisa decidir sua profissão pra vida toda agora. Escolher um caminho não te prende pra sempre. Você pode testar, mudar, combinar áreas. O mais importante é começar de algum ponto, aprender com a jornada e se permitir evoluir.",
+      "metadata": {
+        "categoria": "autoconhecimento",
+        "tags": [
+          "escolhas",
+          "carreira",
+          "flexibilidade"
+        ],
+        "nível": "iniciante"
+      },
+      "fonte": "Fundação Estudar + práticas de coaching jovem"
+    },
+    {
+      "id": "carreira_faculdade_01",
+      "text": "Não consegue pagar uma faculdade agora? Tudo bem. Existem bolsas (como Prouni), financiamento (como FIES) e muitas oportunidades de cursos técnicos ou gratuitos na internet. O importante é continuar aprendendo, mesmo que aos poucos.",
+      "metadata": {
+        "categoria": "formacao",
+        "tags": [
+          "faculdade",
+          "bolsas",
+          "financiamento",
+          "educação"
+        ],
+        "nível": "intermediario"
+      },
+      "fonte": "Prouni + FIES + plataformas de educação acessível"
+    },
+    {
+      "id": "carreira_cursosonline_01",
+      "text": "Tem muito curso bom e gratuito na internet: Fundação Bradesco, Sebrae, Senai, entre outros. Você pode aprender sobre finanças, tecnologia, empreendedorismo e muito mais. Estudar por conta própria mostra iniciativa e pode te destacar nas seleções.",
+      "metadata": {
+        "categoria": "formacao",
+        "tags": [
+          "cursos online",
+          "autonomia",
+          "educação gratuita"
+        ],
+        "nível": "iniciante"
+      },
+      "fonte": "Fundação Bradesco + Sebrae + Senai + plataformas livres"
+    }
+  ]

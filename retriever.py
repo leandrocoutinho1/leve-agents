@@ -55,7 +55,7 @@ def buscar_contexto(pergunta: str, top_k=3, threshold=0.3) -> tuple[list[str], s
 def buscar_na_web(pergunta: str, max_results=2) -> list[str]:
     """Busca real na web usando DuckDuckGo Instant Answer API"""
     try:
-        # DuckDuckGo Instant Answer API (gratuita)
+        # DuckDuckGo Instant Answer API
         query = f"carreira profissional {pergunta}"
         url = "https://api.duckduckgo.com/"
         params = {
@@ -177,17 +177,6 @@ def gerar_contexto_generico(pergunta: str) -> str:
     else:
         return "Desenvolvimento profissional envolve autoconhecimento, planejamento estratégico e adaptação às mudanças do mercado."
 
-def testar_similaridade(pergunta1: str, pergunta2: str):
-    """Função para testar similaridade entre duas perguntas"""
-    v1 = model.encode(pergunta1)
-    v2 = model.encode(pergunta2)
-    
-    # Cálculo manual de similaridade cosseno
-    import numpy as np
-    similarity = np.dot(v1, v2) / (np.linalg.norm(v1) * np.linalg.norm(v2))
-    print(f"Similaridade entre '{pergunta1}' e '{pergunta2}': {similarity:.3f}")
-    return similarity
-
 def adicionar_contexto_manual(texto: str, tags: list[str] = None):
     """Função para adicionar contextos manualmente ao banco"""
     try:
@@ -217,33 +206,3 @@ def adicionar_contexto_manual(texto: str, tags: list[str] = None):
     except Exception as e:
         print(f"Erro ao adicionar contexto manual: {e}")
         return False
-
-def listar_contextos_banco():
-    """Lista todos os contextos no banco para debug"""
-    try:
-        resultados = qdrant.scroll(
-            collection_name="carreira",
-            limit=10,
-            with_payload=True
-        )
-        
-        points = resultados[0]
-        print(f"📊 Total de contextos no banco: {len(points)}")
-        for i, point in enumerate(points):
-            print(f"  {i+1}. {point.payload.get('text', 'N/A')[:100]}...")
-            print(f"      Fonte: {point.payload.get('fonte', 'N/A')}")
-            
-    except Exception as e:
-        print(f"Erro ao listar contextos: {e}")
-
-def buscar_contexto_legado(pergunta: str, top_k=3) -> list[str]:
-    vetor = model.encode(pergunta).tolist()
-    try:
-        resultados = qdrant.search(
-            collection_name="perfildisc",
-            query_vector=vetor,
-            limit=top_k
-        )
-        return [r.payload["text"] for r in resultados]
-    except:
-        return []

@@ -2,14 +2,40 @@
 
 API inteligente para consultas sobre carreiras com **busca híbrida** (Qdrant + Web) e **aprendizado automático**.
 
-## Iniciar
+## 🚀 Iniciar
 
-1. **Alimentar banco inicial:**
+### 1. **Configuração do ambiente:**
+Copie o arquivo de exemplo e configure suas credenciais:
+```bash
+cp .env.test .env
+```
+
+Edite o `.env` com suas chaves:
+```env
+QDRANT_API_KEY=sua_chave_qdrant
+QDRANT_URL=https://sua-instancia.qdrant.tech:6333
+GROQ_API_KEY=sua_chave_groq
+MODEL=llama3-8b-8192
+```
+
+### 2. **Instalar dependências:**
+```bash
+pip install -r requirements.txt
+```
+
+### 3. **Alimentar banco de dados:**
+
+**Opção A - Dados básicos:**
 ```bash
 python alimentar_banco.py
 ```
 
-2. **Iniciar API:**
+**Opção B - Dados completos (recomendado):**
+```bash
+python alimentar_banco_completo.py
+```
+
+### 4. **Iniciar API:**
 ```bash
 python api.py
 ```
@@ -29,7 +55,7 @@ python api.py
 - `"web"` → Buscou na web e adicionou ao banco
 - `"generated"` → Contexto genérico (último recurso)
 
-## Endpoints
+## 📡 Endpoints
 
 ### Consultar
 **POST** `http://localhost:8000/consultar`
@@ -56,7 +82,7 @@ python api.py
 }
 ```
 
-## Exemplo de Aprendizado
+## 💡 Exemplo de Aprendizado
 
 ### Primera vez:
 ```
@@ -72,26 +98,23 @@ Fluxo: Qdrant ✅ → Responde (rápido!)
 Fonte: "database"
 ```
 
-## Configuração
+## ⚙️ Configuração
 
-Arquivo `.env`:
-```
-GROQ_API_KEY=sua_chave
-QDRANT_URL=sua_url
-QDRANT_API_KEY=sua_chave
+### Variáveis de Ambiente
+O arquivo `.env.test` contém um exemplo da estrutura necessária:
+```env
+QDRANT_API_KEY=...
+QDRANT_URL=...
+GROQ_API_KEY=...
+MODEL=...
 ```
 
-## Arquivos
+## 📁 Arquivos
 
 - `api.py` - API FastAPI com 2 endpoints
-- `tasks.py` - Pipeline LLM
+- `tasks.py` - Pipeline LLM centralizado
 - `retriever.py` - Busca híbrida + aprendizado automático
+- `llm.py` - Configuração centralizada do LLM
 - `alimentar_banco.py` - Script para alimentar banco inicial
-- `llm.py` - Configuração LLM
-
-## Vantagens
-
-✅ **Rápido**: Busca no banco primeiro
-✅ **Inteligente**: Aprende automaticamente
-✅ **Sempre responde**: Fallbacks múltiplos
-✅ **Cresce sozinho**: Alimentação automática via web 
+- `alimentar_banco_completo.py` - Script para dados completos (JSON)
+- `.env.test` - Exemplo de configuração 
