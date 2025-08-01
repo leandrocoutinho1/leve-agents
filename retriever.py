@@ -3,6 +3,8 @@ from dotenv import load_dotenv
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
 from sentence_transformers import SentenceTransformer
+from pydantic import BaseModel, Field, validator
+from typing import List, Tuple
 import requests
 import uuid
 import time
@@ -16,32 +18,59 @@ qdrant = QdrantClient(
 
 model = SentenceTransformer("all-MiniLM-L6-v2")
 
-def buscar_contexto(pergunta: str, top_k=3, threshold=0.3) -> tuple[list[str], str]:
-    vetor = model.encode(pergunta).tolist()
+class BuscaConfig(BaseModel):
+    pergunta: str = Field(..., min_length=1, max_length=1000)
+    top_k: int = Field(3, ge=1, le=10)
+    threshold: float = Field(0.3, ge=0.1, le=1.0)
+    
+    @validator('pergunta')
+    def validar_pergunta(cls, v):
+        if not v.strip():
+            raise ValueError('Pergunta não pode estar vazia')
+        return v.strip()
+
+class BuscaResult(BaseModel):
+    contextos: List[str] = Field(..., description="Lista de contextos encontrados")
+    fonte: str = Field(..., pattern='^(database|web)$')
+    
+    @validator('contextos')
+    def validar_contextos(cls, v):
+        if not isinstance(v, list):
+            raise ValueError('Contextos deve ser uma lista')
+        # Remove contextos vazios
+        return [ctx.strip() for ctx in v if ctx.strip()]
+
+def buscar_contexto(pergunta: str, top_k=3, threshold=0.3) -> Tuple[List[str], str]:
+    # Valida entrada
+    config = BuscaConfig(pergunta=pergunta, top_k=top_k, threshold=threshold)
+    
+    vetor = model.encode(config.pergunta).tolist()
     
     # Busca no Qdrant primeiro
     try:
         resultados = qdrant.search(
             collection_name="carreira",
             query_vector=vetor,
-            limit=top_k,
-            score_threshold=threshold
+            limit=config.top_k,
+            score_threshold=config.threshold
         )
         
         if resultados:
             contextos = [r.payload["text"] for r in resultados]
-            return contextos, "database"
+            result = BuscaResult(contextos=contextos, fonte="database")
+            return result.contextos, result.fonte
             
     except Exception as e:
         pass
     
     # Se não encontrou, busca na web
-    contextos_web = buscar_na_web(pergunta)
+    contextos_web = buscar_na_web(config.pergunta)
     
-    adicionar_contextos_automatico(pergunta, contextos_web)
-    return contextos_web, "web"
+    adicionar_contextos_automatico(config.pergunta, contextos_web)
+    result = BuscaResult(contextos=contextos_web, fonte="web")
+    return result.contextos, result.fonte
 
-def buscar_na_web(pergunta: str, max_results=2) -> list[str]:
+def buscar_na_web(pergunta: str, max_results=2) -> List[str]:
     try:
         query = f"carreira profissional {pergunta}"
         url = "https://api.duckduckgo.com/"
@@ -74,7 +103,7 @@ def buscar_na_web(pergunta: str, max_results=2) -> list[str]:
     except Exception:
         return buscar_web_fallback(pergunta)
 
-def buscar_web_fallback(pergunta: str) -> list[str]:
+def buscar_web_fallback(pergunta: str) -> List[str]:
     pergunta_lower = pergunta.lower()
     
     conhecimento_base = {
@@ -105,7 +134,7 @@ def buscar_web_fallback(pergunta: str) -> list[str]:
         "Investir em soft skills e hard skills simultaneamente é essencial para o sucesso na carreira atual."
     ]
 
-def adicionar_contextos_automatico(pergunta: str, contextos: list[str]):
+def adicionar_contextos_automatico(pergunta: str, contextos: List[str]):
     try:
         try:
             qdrant.get_collection("carreira")
@@ -135,7 +164,7 @@ def adicionar_contextos_automatico(pergunta: str, contextos: list[str]):
     except Exception as e:
         print(f"Erro ao adicionar contextos: {e}")
 
-def adicionar_contexto_manual(texto: str, tags: list[str] = None):
+def adicionar_contexto_manual(texto: str, tags: List[str] = None):
     try:
         try:
             qdrant.get_collection("carreira")
