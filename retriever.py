@@ -19,7 +19,7 @@ model = SentenceTransformer("all-MiniLM-L6-v2")
 def buscar_contexto(pergunta: str, top_k=3, threshold=0.3) -> tuple[list[str], str]:
     vetor = model.encode(pergunta).tolist()
     
-    # 1. Busca no Qdrant primeiro
+    # Busca no Qdrant primeiro
     try:
         resultados = qdrant.search(
             collection_name="carreira",
@@ -28,34 +28,21 @@ def buscar_contexto(pergunta: str, top_k=3, threshold=0.3) -> tuple[list[str], s
             score_threshold=threshold
         )
         
-        print(f"🔍 Busca no banco: '{pergunta}' - {len(resultados)} resultados encontrados")
-        if resultados:
-            for i, r in enumerate(resultados):
-                print(f"  {i+1}. Score: {r.score:.3f} - {r.payload['text'][:100]}...")
-        
         if resultados:
             contextos = [r.payload["text"] for r in resultados]
             return contextos, "database"
             
     except Exception as e:
-        print(f"❌ Erro na busca no banco: {e}")
+        pass
     
-    # 2. Se não encontrou, busca na web
+    # Se não encontrou, busca na web
     contextos_web = buscar_na_web(pergunta)
     
-    if contextos_web:
-        # 3. Adiciona automaticamente ao banco
-        adicionar_contextos_automatico(pergunta, contextos_web)
-        return contextos_web, "web"
-    
-    # 4. Último recurso: contexto genérico
-    contexto_generico = gerar_contexto_generico(pergunta)
-    return [contexto_generico], "generated"
+    adicionar_contextos_automatico(pergunta, contextos_web)
+    return contextos_web, "web"
 
 def buscar_na_web(pergunta: str, max_results=2) -> list[str]:
-    """Busca real na web usando DuckDuckGo Instant Answer API"""
     try:
-        # DuckDuckGo Instant Answer API
         query = f"carreira profissional {pergunta}"
         url = "https://api.duckduckgo.com/"
         params = {
@@ -70,18 +57,15 @@ def buscar_na_web(pergunta: str, max_results=2) -> list[str]:
         
         contextos = []
         
-        # Extrai do Abstract
         if data.get('Abstract') and len(data['Abstract']) > 50:
             contextos.append(data['Abstract'])
         
-        # Extrai dos Related Topics
         for topic in data.get('RelatedTopics', [])[:max_results]:
             if isinstance(topic, dict) and 'Text' in topic:
                 text = topic['Text']
-                if len(text) > 50:  # Só textos relevantes
+                if len(text) > 50:
                     contextos.append(text)
         
-        # Se não encontrou nada útil, tenta busca mais genérica
         if not contextos:
             contextos = buscar_web_fallback(pergunta)
         
@@ -91,7 +75,6 @@ def buscar_na_web(pergunta: str, max_results=2) -> list[str]:
         return buscar_web_fallback(pergunta)
 
 def buscar_web_fallback(pergunta: str) -> list[str]:
-    """Fallback com conhecimento básico sobre carreira"""
     pergunta_lower = pergunta.lower()
     
     conhecimento_base = {
@@ -123,9 +106,7 @@ def buscar_web_fallback(pergunta: str) -> list[str]:
     ]
 
 def adicionar_contextos_automatico(pergunta: str, contextos: list[str]):
-    """Adiciona contextos automaticamente após busca na web"""
     try:
-        # Verifica/cria coleção
         try:
             qdrant.get_collection("carreira")
         except:
@@ -134,51 +115,27 @@ def adicionar_contextos_automatico(pergunta: str, contextos: list[str]):
                 vectors_config=VectorParams(size=384, distance=Distance.COSINE)
             )
         
+        if contextos:
+            print(f"🌐 Adicionados {len(contextos)} contextos da web ao banco")
+            
         points = []
-        for contexto in contextos:
-            if contexto.strip() and len(contexto) > 30:  # Só contextos úteis
-                vetor = model.encode(contexto).tolist()
-                point = PointStruct(
+        for ctx in contextos:
+            if isinstance(ctx, str) and len(ctx.strip()) > 10:
+                vetor = model.encode(ctx).tolist()
+                points.append(PointStruct(
                     id=str(uuid.uuid4()),
                     vector=vetor,
-                    payload={
-                        "text": contexto,
-                        "pergunta_origem": pergunta,
-                        "fonte": "web_automatico",
-                        "timestamp": int(time.time())
-                    }
-                )
-                points.append(point)
+                    payload={"text": ctx, "pergunta": pergunta}
+                ))
+                print(f"  {len(points)}. {ctx[:100]}...")
         
         if points:
             qdrant.upsert(collection_name="carreira", points=points)
-            print(f"🌐 Adicionados {len(points)} contextos da web ao banco")
-            for i, point in enumerate(points):
-                print(f"  {i+1}. {point.payload['text'][:100]}...")
             
     except Exception as e:
         print(f"Erro ao adicionar contextos: {e}")
 
-def gerar_contexto_generico(pergunta: str) -> str:
-    pergunta_lower = pergunta.lower()
-    
-    if "transição" in pergunta_lower or "mudança" in pergunta_lower:
-        return "Transições de carreira exigem planejamento e autoavaliação de habilidades. Invista em novos conhecimentos e tenha paciência."
-    
-    elif "networking" in pergunta_lower or "rede" in pergunta_lower:
-        return "Networking eficaz baseia-se em relacionamentos genuínos. Participe de eventos e seja ativo online."
-    
-    elif "entrevista" in pergunta_lower:
-        return "Para entrevistas: pesquise a empresa, pratique respostas e prepare perguntas relevantes."
-    
-    elif "tendência" in pergunta_lower or "mercado" in pergunta_lower:
-        return "O mercado valoriza adaptabilidade, habilidades digitais e inteligência emocional. Tecnologia e sustentabilidade têm grandes oportunidades."
-    
-    else:
-        return "Desenvolvimento profissional envolve autoconhecimento, planejamento estratégico e adaptação às mudanças do mercado."
-
 def adicionar_contexto_manual(texto: str, tags: list[str] = None):
-    """Função para adicionar contextos manualmente ao banco"""
     try:
         try:
             qdrant.get_collection("carreira")
@@ -189,20 +146,21 @@ def adicionar_contexto_manual(texto: str, tags: list[str] = None):
             )
         
         vetor = model.encode(texto).tolist()
+        
+        payload = {"text": texto}
+        if tags:
+            payload["tags"] = tags
+        
         point = PointStruct(
             id=str(uuid.uuid4()),
             vector=vetor,
-            payload={
-                "text": texto,
-                "tags": tags or [],
-                "fonte": "manual",
-                "timestamp": int(time.time())
-            }
+            payload=payload
         )
         
         qdrant.upsert(collection_name="carreira", points=[point])
+        print(f"✅ Contexto adicionado: {texto[:100]}...")
         return True
         
     except Exception as e:
-        print(f"Erro ao adicionar contexto manual: {e}")
+        print(f"❌ Erro ao adicionar contexto: {e}")
         return False
