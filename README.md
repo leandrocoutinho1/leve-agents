@@ -1,10 +1,10 @@
-# Consultor de Carreiras AI
+# Consultor de Carreiras AI - CrewAI
 
-API inteligente para consultas sobre carreiras com **busca híbrida** (Qdrant + Web) e **aprendizado automático**.
+API inteligente para consultas sobre carreiras usando **CrewAI** com busca híbrida (Qdrant + Web) e aprendizado automático.
 
 ## 🚀 Iniciar
 
-### 1. **Configuração do ambiente:**
+### 1. Configuração do ambiente
 Copie o arquivo de exemplo e configure suas credenciais:
 ```bash
 cp .env.test .env
@@ -18,103 +18,100 @@ GROQ_API_KEY=sua_chave_groq
 MODEL=llama3-8b-8192
 ```
 
-### 2. **Instalar dependências:**
+### 2. Instalar dependências
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. **Alimentar banco de dados:**
-
-**Opção A - Dados básicos:**
-```bash
-python alimentar_banco.py
-```
-
-**Opção B - Dados completos (recomendado):**
+### 3. Alimentar banco de dados (opcional)
 ```bash
 python alimentar_banco_completo.py
 ```
 
-### 4. **Iniciar API:**
+### 4. Iniciar API
 ```bash
 python api.py
 ```
 
-## Como funciona
+## 🤖 Como funciona
 
-### 🔄 **Fluxo Inteligente:**
+### Arquitetura CrewAI
+O sistema usa **CrewAI** para orquestrar um agente especialista em carreiras:
 
-1. **Busca no Qdrant** → Se encontrar contexto relevante, responde imediatamente
-2. **Busca na Web** → Se não encontrar, busca na web (DuckDuckGo API)
-3. **Adiciona ao Banco** → Salva automaticamente os novos contextos no Qdrant
-4. **Responde** → Gera resposta com o contexto encontrado
-5. **Aprende** → Próxima pergunta similar será mais rápida (busca no banco)
+1. **Agente**: Consultor de carreiras que responde em português
+2. **Task**: Processa pergunta + contexto e gera resposta prática
+3. **Crew**: Orquestra a execução do agente + task
 
-### 📊 **Fontes de Resposta:**
-- `"database"` → Encontrou no Qdrant
-- `"web"` → Buscou na web e adicionou ao banco
-- `"generated"` → Contexto genérico (último recurso)
+### 🔄 Fluxo Inteligente
 
-## 📡 Endpoints
+1. **Busca Contexto** → Qdrant (banco) → Web (se necessário)
+2. **Cria Agente** → Especialista em carreiras configurado
+3. **Monta Task** → Pergunta + contexto encontrado
+4. **CrewAI Executa** → Agente processa e responde
+5. **Aprendizado** → Novos contextos da web são salvos no banco
 
-### Consultar
+### 📊 Fontes de Resposta
+- `"crewai-database"` → Contexto encontrado no Qdrant
+- `"crewai-web"` → Contexto buscado na web
+- `"crewai"` → Conhecimento interno do LLM
+
+## 📡 API
+
+### Endpoint Principal
 **POST** `http://localhost:8000/consultar`
+
+**Request:**
 ```json
 {
   "pergunta": "Como fazer networking eficaz?"
 }
 ```
 
-**Resposta:**
+**Response:**
 ```json
 {
-  "resposta": "Para fazer networking eficaz...",
-  "fonte": "database"
-}
-```
-
-### Adicionar Contexto Manual
-**POST** `http://localhost:8000/adicionar-contexto`
-```json
-{
-  "texto": "Novo conhecimento sobre carreira...",
-  "tags": ["networking", "linkedin"]
+  "resposta": "Para fazer networking eficaz, comece por definir claramente seus objetivos...",
+  "fonte": "crewai-database"
 }
 ```
 
 ## 💡 Exemplo de Aprendizado
 
-### Primera vez:
+### Primeira consulta:
 ```
-Pergunta: "O que é design thinking em carreira?"
-Fluxo: Qdrant ❌ → Web ✅ → Adiciona ao banco → Responde
-Fonte: "web"
-```
-
-### Segunda vez:
-```
-Pergunta: "Como usar design thinking na carreira?"
-Fluxo: Qdrant ✅ → Responde (rápido!)
-Fonte: "database"
+Pergunta: "Como se tornar Product Manager?"
+Fluxo: Qdrant ❌ → Web ✅ → Adiciona ao banco → CrewAI responde
+Fonte: "crewai-web"
 ```
 
-## ⚙️ Configuração
-
-### Variáveis de Ambiente
-O arquivo `.env.test` contém um exemplo da estrutura necessária:
-```env
-QDRANT_API_KEY=...
-QDRANT_URL=...
-GROQ_API_KEY=...
-MODEL=...
+### Segunda consulta:
+```
+Pergunta: "Habilidades para Product Manager"
+Fluxo: Qdrant ✅ → CrewAI responde (rápido!)
+Fonte: "crewai-database"
 ```
 
-## 📁 Arquivos
+## ⚙️ Estrutura do Projeto
 
-- `api.py` - API FastAPI com 2 endpoints
-- `tasks.py` - Pipeline LLM centralizado
-- `retriever.py` - Busca híbrida + aprendizado automático
-- `llm.py` - Configuração centralizada do LLM
-- `alimentar_banco.py` - Script para alimentar banco inicial
-- `alimentar_banco_completo.py` - Script para dados completos (JSON)
-- `.env.test` - Exemplo de configuração 
+```
+leve-agents/
+├── api.py                      # FastAPI + endpoint principal
+├── simple_crew_integration.py  # Lógica CrewAI principal
+├── agentes/
+│   └── consultor_carreiras.py  # Definição do agente
+├── tasks/
+│   └── consulta_carreira.py    # Definição das tasks
+├── retriever.py                # Busca híbrida Qdrant + Web
+├── llm.py                      # Configuração LLM (Groq)
+├── dados/                      # JSONs para popular banco
+└── alimentar_banco_completo.py # Script inicial de dados
+```
+
+## 🎯 Características
+
+- ✅ **CrewAI nativo** - Agente especializado em carreiras
+- ✅ **Português** - Respostas sempre em português
+- ✅ **Busca inteligente** - Banco → Web → Aprende automaticamente
+- ✅ **Threshold ajustável** - Similaridade 0.3 para flexibilidade
+- ✅ **Tratamento de erro** - Sistema robusto que sempre responde
+- ✅ **Logs limpos** - Informações essenciais sem poluição 

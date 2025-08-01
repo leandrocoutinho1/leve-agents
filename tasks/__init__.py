@@ -1,0 +1,1 @@
+# Tasks CrewAI para Consultor de Carreiras 
