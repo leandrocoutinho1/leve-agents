@@ -1,19 +1,45 @@
 #!/usr/bin/env python3
 
+from pydantic import BaseModel, Field, validator
+from typing import Tuple, List
 from crewai import Crew, Process
 from agentes.consultor_carreiras import criar_consultor_carreiras
 from tasks.consulta_carreira import criar_task_consulta_carreira, criar_task_simples
 from retriever import buscar_contexto
 
-def career_consultation_with_context(question: str) -> tuple[str, str]:
+class ConsultaRequest(BaseModel):
+    question: str = Field(..., min_length=1, max_length=1000)
+    top_k: int = Field(2, ge=1, le=10, description="Número máximo de contextos")
+    
+    @validator('question')
+    def validar_question(cls, v):
+        if not v.strip():
+            raise ValueError('Pergunta não pode estar vazia')
+        return v.strip()
+
+class ConsultaResponse(BaseModel):
+    resposta: str = Field(..., min_length=1)
+    fonte: str = Field(..., pattern='^(database|web)$')
+    
+    @validator('resposta')
+    def validar_resposta(cls, v):
+        if not v.strip():
+            raise ValueError('Resposta não pode estar vazia')
+        return v.strip()
+
+def career_consultation_with_context(question: str) -> Tuple[str, str]:
     """Retorna: (resposta, fonte_contexto)"""
-    contextos, fonte = buscar_contexto(question, top_k=2)
+    
+    # Valida entrada
+    request = ConsultaRequest(question=question)
+    
+    contextos, fonte = buscar_contexto(request.question, top_k=request.top_k)
     print(f"📊 Contexto obtido de: {fonte} ({len(contextos)} itens)")
     
     agent = criar_consultor_carreiras()
     contexto_texto = "\n".join([f"- {ctx}" for ctx in contextos]) if contextos else "Use seu conhecimento geral sobre carreiras"
     
-    task = criar_task_consulta_carreira(question, contexto_texto)
+    task = criar_task_consulta_carreira(request.question, contexto_texto)
     task.agent = agent
     
     crew = Crew(
@@ -91,18 +117,23 @@ def career_consultation_with_context(question: str) -> tuple[str, str]:
             is_too_short = len(resposta_final.strip()) < 30
             
             if not is_english and not is_too_short:
-                return resposta_final, fonte
+                # Valida saída antes de retornar
+                response = ConsultaResponse(resposta=resposta_final, fonte=fonte)
+                return response.resposta, response.fonte
             
             if tentativa == 0:
-                task = criar_task_simples(question)
+                task = criar_task_simples(request.question)
                 task.agent = agent
                 
         except Exception as e:
             print(f"⚠️ Erro no CrewAI (tentativa {tentativa + 1}): {e}")
             if tentativa == 0:
-                task = criar_task_simples(question)
+                task = criar_task_simples(request.question)
                 task.agent = agent
             continue
     
-    resposta_generica = f"Para {question.lower()}, recomendo pesquisar sobre o assunto e buscar orientação de profissionais experientes. Mantenha-se atualizado com as tendências da área e pratique consistentemente."
-    return resposta_generica, fonte 
+    resposta_generica = f"Para {request.question.lower()}, recomendo pesquisar sobre o assunto e buscar orientação de profissionais experientes. Mantenha-se atualizado com as tendências da área e pratique consistentemente."
+    
+    # Valida saída genérica
+    response = ConsultaResponse(resposta=resposta_generica, fonte=fonte)
+    return response.resposta, response.fonte 
